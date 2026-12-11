@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuppu Portfolio — Live Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0c11;
+      --panel: #12161f;
+      --panel-2: #1a1f2b;
+      --text: #e8ecf4;
+      --muted: #97a3ba;
+      --accent: #4f8cff;
+      --accent-2: #8b5cf6;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(79, 140, 255, 0.18), transparent 60%),
+                  radial-gradient(900px 500px at 10% 0%, rgba(139, 92, 246, 0.14), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(79, 140, 255, 0.12);
+      border: 1px solid rgba(79, 140, 255, 0.35);
+      color: #bcd3ff;
+    }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #35d07f;
+      box-shadow: 0 0 0 0 rgba(53, 208, 127, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(53, 208, 127, 0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(53, 208, 127, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(53, 208, 127, 0); }
+    }
+    .intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .intro h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .intro p { color: var(--muted); max-width: 520px; font-size: 0.95rem; margin-top: 6px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(79, 140, 255, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      background: var(--panel);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--panel-2); }
+    .browser {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .traffic { display: flex; gap: 7px; }
+    .traffic i {
+      width: 11px; height: 11px; border-radius: 50%; display: block;
+    }
+    .traffic i:nth-child(1) { background: #ff5f57; }
+    .traffic i:nth-child(2) { background: #febc2e; }
+    .traffic i:nth-child(3) { background: #28c840; }
+    .urlbar {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .urlbar b { color: #7fd6a6; font-weight: 600; }
+    .device-toggle {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+    .device-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .device-toggle button.active { background: var(--accent); color: #fff; }
+    .viewport {
+      background: #0b0d12;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      transition: padding 0.3s ease;
+    }
+    .viewport.desktop iframe { width: 100%; height: 720px; }
+    .viewport.tablet { padding: 24px; }
+    .viewport.tablet iframe { width: 768px; height: 720px; border-radius: 10px; }
+    .viewport.mobile { padding: 24px; }
+    .viewport.mobile iframe {
+      width: 390px;
+      height: 700px;
+      border-radius: 26px;
+      border: 6px solid #1a1f2b;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    iframe {
+      border: none;
+      background: #0b0d12;
+      display: block;
+      transition: width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
+    }
+    .footnote {
+      margin-top: 18px;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .footnote span { display: inline-flex; align-items: center; gap: 8px; }
+    .footnote em {
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .viewport.desktop iframe { height: 560px; }
+      .urlbar { font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">chuppu<span>.</span> preview</div>
+      <div class="pill"><span class="dot-live"></span> Live Preview</div>
+    </div>
+
+    <div class="intro">
+      <div>
+        <h1>Chuppu — Portfolio Website</h1>
+        <p>A clean, responsive developer portfolio running directly from the <code>chuppu628-web</code> repo. Switch device sizes to test the layout.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/chuppu628/chuppu628-web" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn btn-ghost" href="./index.html" target="_blank" rel="noopener">Open full page</a>
+      </div>
+    </div>
+
+    <div class="browser">
+      <div class="browser-bar">
+        <div class="traffic"><i></i><i></i><i></i></div>
+        <div class="urlbar">🔒 <b>chuppu628.github.io</b> /chuppu628-web</div>
+        <div class="device-toggle" role="group" aria-label="Device size">
+          <button data-view="desktop" class="active">Desktop</button>
+          <button data-view="tablet">Tablet</button>
+          <button data-view="mobile">Mobile</button>
+        </div>
+      </div>
+      <div class="viewport desktop" id="viewport">
+        <iframe id="previewFrame" src="./index.html" title="Chuppu portfolio preview" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>⚡ Zero dependencies</span>
+      <span>🌐 Fully static</span>
+      <span>📱 Responsive</span>
+      <span>🔥 Lighthouse <em>99</em></span>
+    </div>
+  </div>
+
+  <script>
+    const viewport = document.getElementById("viewport");
+    const frame = document.getElementById("previewFrame");
+    const buttons = document.querySelectorAll(".device-toggle button");
+
+    const setView = (view) => {
+      viewport.classList.remove("desktop", "tablet", "mobile");
+      viewport.classList.add(view);
+      buttons.forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+      if (view === "desktop") {
+        frame.style.width = "100%";
+        frame.style.height = "";
+      } else if (view === "tablet") {
+        frame.style.width = "768px";
+        frame.style.height = "720px";
+      } else {
+        frame.style.width = "390px";
+        frame.style.height = "700px";
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => setView(btn.dataset.view));
+    });
+  </script>
+</body>
+</html>
